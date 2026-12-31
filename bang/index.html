@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Události na Divokém západě</title>
+<meta name="description" content="Balíček karet událostí ke karetní hře Bang!, česky.">
+<meta name="theme-color" content="#1d0f07">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:Sancreek;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/sancreek-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Sancreek;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/sancreek-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:Vollkorn;font-weight:500;font-style:normal;font-display:swap;src:url(fonts/vollkorn-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Vollkorn;font-weight:500;font-style:normal;font-display:swap;src:url(fonts/vollkorn-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:Vollkorn;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/vollkorn-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Vollkorn;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/vollkorn-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:Vollkorn;font-weight:500;font-style:italic;font-display:swap;src:url(fonts/vollkorn-latin-500-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Vollkorn;font-weight:500;font-style:italic;font-display:swap;src:url(fonts/vollkorn-latin-ext-500-italic.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+</style>
+<style>
+:root{--k:#2b190d;--pa:#ecd6a2;--bg:#7b4a22;--tint:#d08a2e;--deep:#8a4a18}
+.ff{--tint:#b04a2c;--deep:#6d2115}.ww{--tint:#7f9a80;--deep:#2f5650}
+body.ff{--bg:#5f2517}body.ww{--bg:#2d4b46}body.mix{--bg:#4d3020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-variant-numeric:lining-nums;-webkit-user-select:none;user-select:none;color-scheme:light;color:#f7e8c4;font:500 17px/1.45 Vollkorn,Georgia,serif;overflow-x:clip;background-color:var(--bg);
+background-image:repeating-linear-gradient(#0000 0 112px,#0009 112px 115px,#fff2 115px 116px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='464'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .16' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .03 0 0 0 0 0 2.6 0 0 0 -1'/%3E%3C/filter%3E%3Crect width='600' height='464' filter='url(%23a)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:Sancreek,Rockwell,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,select{font:700 17px Vollkorn,Georgia,serif;color:inherit;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid #ffe9b0;outline-offset:2px;box-shadow:0 0 0 6px #2b190d}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:492px;margin:auto;padding:10px 12px 36px}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#1d0f07;border:2px solid #a9782f;border-radius:6px;padding:4px;margin-bottom:16px}
+nav button{border:0;background:none;color:#f3dfb0;border-radius:3px;padding:4px 2px;font:400 17px/1.05 Sancreek,Rockwell,serif}
+nav button[aria-pressed=true]{background:var(--pa);color:var(--k)}
+#play{display:flex;flex-direction:column;gap:12px;min-height:calc(100vh - 88px);min-height:calc(100svh - 88px)}
+#card{position:relative;flex:1;touch-action:manipulation;color:var(--k);border-radius:5px;padding:20px 18px 18px;text-align:center;display:flex;flex-direction:column;
+box-shadow:0 2px 0 #0006,0 12px 22px #0008,inset 0 0 26px #8a551f99,inset 0 0 90px #b5803a66;background:var(--pa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='5' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .28 0 0 0 0 .08 1.9 0 0 0 -.86'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23a)'/%3E%3C/svg%3E") 0 0/100% 100%}
+#card::before{content:"";position:absolute;inset:9px;border:3px double var(--k);border-radius:2px;pointer-events:none}
+#card::after{content:"";position:absolute;top:-8px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8d0c2,#6b6258 45%,#231d18);box-shadow:0 3px 4px #0009}
+#card svg{display:block;width:100%;height:0;flex:1 1 0;min-height:140px;max-height:330px;border:3px solid var(--k)}
+#card.rot{rotate:180deg}
+#card .t{padding:12px 4px 4px;flex:1 0 auto;display:flex;flex-direction:column}
+#card h1{font-size:clamp(34px,10vw,43px);line-height:.98}
+#card .en{display:flex;align-items:center;gap:10px;margin:4px 0 8px;font-style:italic;font-size:16px;color:#5b3a1e}
+#card .en::before,#card .en::after{content:"";flex:1;height:4px;border:solid #5b3a1e;border-width:1px 0}
+#card .fx{margin:0;font-size:clamp(20px,5.8vw,25px);line-height:1.22;font-weight:700}
+#card .n{margin:8px 0 0;font-size:17px;line-height:1.35;color:#4b3019}
+#card .d{margin:auto 0 0;padding-top:10px}
+#card .d span{display:inline-block;transform:rotate(-2deg);color:#8d1f12;border:3px double #8d1f12;border-radius:4px;padding:3px 12px 1px;font:400 18px/1.25 Sancreek,Rockwell,serif}
+#card.back{cursor:pointer}
+#card.back svg{max-height:none;min-height:340px}
+#side{display:grid;gap:10px}
+#go{border:2px solid #e2b45c;border-radius:6px;background:#8d1f12;color:#ffeec4;min-height:68px;font:400 28px/1.1 Sancreek,Rockwell,serif;padding:8px;box-shadow:inset 0 0 0 3px #8d1f12,inset 0 0 0 4px #e2b45c99,0 4px 0 #0007}
+#go:active{transform:translateY(3px);box-shadow:inset 0 0 0 3px #8d1f12,inset 0 0 0 4px #e2b45c99}
+#go:disabled{background:#3a2114;box-shadow:none;cursor:default}
+.two{display:grid;grid-template-columns:2fr 3fr 3fr;gap:8px}
+.two button{border:2px solid #e2b45c;background:#1d0f07cc;border-radius:6px;padding:6px}
+.two [aria-pressed=true]{background:var(--pa);color:var(--k)}
+.two button:disabled{opacity:.5;cursor:default}
+#when,#cnt,#peek{margin:0;text-shadow:0 1px 2px #000}
+#cnt{font-weight:700}
+#peek:empty{display:none}
+#ammo{display:flex;justify-content:center;gap:4px}
+#ammo i{flex:0 1 9px;height:24px;border-radius:5px 5px 1px 1px;background:linear-gradient(#b5582f 0 33%,#5a3a12 33% 36%,#0000 36%),linear-gradient(90deg,#8a5c17,#f5d27a 40%,#a87420);box-shadow:0 1px 2px #0009}
+#ammo .o{background:#0006;box-shadow:inset 0 1px 2px #000}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;text-shadow:0 1px 2px #000}
+input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:#8d1f12;margin:0}
+select{background:var(--pa);color:var(--k);border:0;border-radius:4px;padding:0 10px;font-size:16px;margin-left:auto}
+#more{display:grid;gap:10px;padding-top:26px;max-width:460px;margin:auto}
+</style>
+<main>
+<nav id="tabs" aria-label="Balíček"></nav>
+<section id="play">
+<div id="card" aria-live="polite"></div>
+<div id="side">
+<div id="ammo" aria-hidden="true"></div>
+<button id="go">Otočit první kartu</button>
+<div class="two"><button id="undo">Zpět</button><button id="rot" aria-pressed="false">K ostatním</button><button id="mix">Zamíchat</button></div>
+</div>
+</section>
+<section id="more">
+<p id="cnt"></p>
+<p id="when"></p>
+<label class="opt" for="pk"><input type="checkbox" id="pk"> Ukazovat dopředu i příští událost</label>
+<p id="peek"></p>
+<label class="opt" for="len" id="lenrow">Událostí před závěrem <select id="len"><option>12</option><option>16</option><option>20</option><option value="99">všechny</option></select></label>
+</section>
+</main>
+<style>
+#all{background:#1d0f07f2;border-top:3px double #a9782f;padding:28px 0 48px}
+#all>div{max-width:1000px;margin:auto;padding:0 16px}
+#all h2{font-size:36px;margin-bottom:6px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px;margin-top:10px}
+#list label{display:flex;gap:12px;padding:12px 0;border-top:1px solid #e2b45c55;cursor:pointer}
+#list input{accent-color:#e2b45c;margin-top:2px}
+#list b{display:block;font:400 21px/1.15 Sancreek,Rockwell,serif}
+#list span{font-size:16px;line-height:1.35;display:block}
+#list .x{opacity:.5}
+</style>
+<section id="all"><div>
+<h2>Všechny karty</h2>
+<p style="margin:0">Odškrtnutá karta se do balíčku nezamíchá. Rozehraného balíčku se změna dotkne až po novém zamíchání.</p>
+<div id="list"></div>
+</div></section>
+<script>
+{
+const K='#2b190d',W='#f4e3b6';
+const gun=`<path d="M8 34H64l4-7h7v8h9c7 0 7 9 1 13l10 33H77L69 57H59c-2 11-14 11-16-2h-4v-8H8z"/><circle cx="58" cy="43" r="5" fill="${W}"/>`;
+const hrt='<path d="M50 86C8 57 13 20 35 20c9 0 15 8 15 13 0-5 6-13 15-13 22 0 27 37-15 66z"/>';
+const crd=(x,r,c='')=>`<g transform="rotate(${r} 50 100) translate(${x})"><rect x="33" y="22" width="34" height="50" rx="4" fill="${W}" stroke="${K}" stroke-width="4"/>${c}</g>`;
+const pip='<path d="M50 56c-13-9-11-20-5-20 3 0 5 3 5 4 0-1 2-4 5-4 6 0 8 11-5 20z" fill="#9b2a1a"/>';
+const hat='<path d="M30 52c0-24 6-30 13-26q7 4 14 0c7-4 13 2 13 26z"/><path d="M6 48q14 12 44 12t44-12q-6 24-44 24T6 48z"/>';
+const no=`<path d="M16 16l68 68" stroke="#9b2a1a" stroke-width="10" stroke-linecap="round"/>`;
+const mask=`<path d="M8 40c18-12 32-4 42 0 10-4 24-12 42 0 0 22-10 30-22 30-10 0-14-10-20-10s-10 10-20 10C18 70 8 62 8 40z"/><ellipse cx="30" cy="50" rx="9" ry="6" fill="${W}"/><ellipse cx="70" cy="50" rx="9" ry="6" fill="${W}"/>`;
+const I={
+heart:hrt,
+spade:'<path d="M50 10C34 34 12 43 12 62c0 15 20 19 32 6 0 11-4 17-11 21h34c-7-4-11-10-11-21 12 13 32 9 32-6 0-19-22-28-38-52z"/>',
+hats:`<g transform="translate(0 -10) scale(.58)">${hat}</g><g transform="translate(40 18) scale(.58)">${hat}</g><g transform="translate(2 46) scale(.58)">${hat}</g>`,
+bag:`<path d="M34 34c0-20 32-20 32 0" fill="none" stroke="${K}" stroke-width="7"/><path d="M10 40q40-12 80 0l-5 46H15z"/><path d="M44 46h12v10h10v12H56v10H44V68H34V56h10z" fill="${W}"/>`,
+ghost:`<path d="M20 92V50c0-40 60-40 60 0v42l-10-9-10 9-10-9-10 9-10-9z" fill="${W}" stroke="${K}" stroke-width="4"/><circle cx="40" cy="54" r="5"/><circle cx="60" cy="54" r="5"/><ellipse cx="50" cy="68" rx="5" ry="7"/><g transform="translate(15 -12) scale(.7)">${hat}</g>`,
+ccw:`<g transform="translate(100) scale(-1 1)"><path d="M80 50a30 30 0 1 1-12-24" fill="none" stroke="${K}" stroke-width="10"/><path d="M38 24l32-14-3 30z" transform="rotate(-170 57 25)"/><path d="M36 52l8-12 16 2 6 12-10 12H42z" fill="#dca23c" stroke="${K}" stroke-width="4"/></g>`,
+bottle:`<g transform="rotate(68 50 55)"><path d="M43 6h14v26c14 8 12 14 12 58H31c0-44-2-50 12-58z"/><rect x="35" y="50" width="30" height="24" fill="${W}"/><path d="M42 56l6 6m0-6l-6 6m10-6l6 6m0-6l-6 6" stroke="${K}" stroke-width="3"/></g><circle cx="24" cy="26" r="4"/><circle cx="42" cy="14" r="5"/><circle cx="64" cy="20" r="4"/>`,
+book:`<path d="M18 12h58q8 0 8 8v68H26q-8 0-8-8z"/><path d="M26 78h52v5H26z" fill="${W}"/><path d="M46 22h9v12h12v9H55v26h-9V43H34v-9h12z" fill="${W}"/>`,
+nobeer:`<path d="M66 38h12q10 0 10 10v14q0 10-10 10H66" fill="none" stroke="${K}" stroke-width="7"/><path d="M22 32h46v56H22z"/><path d="M30 44h6v34h-6zm12 0h6v34h-6zm12 0h6v34h-6z" fill="#dca23c"/><path d="M18 34c-4-14 10-18 14-12 4-12 20-10 22 0 10-6 22 2 16 12z" fill="${W}" stroke="${K}" stroke-width="4"/>${no}`,
+gun2:`<g transform="translate(4 -10) scale(.9)">${gun}</g><path d="M18 74h22q10 6 0 14H18zm34 0h22q10 6 0 14H52z" fill="#dca23c" stroke="${K}" stroke-width="4"/>`,
+cactus:'<path d="M41 92V24c0-14 18-14 18 0v30h8V40c0-10 14-10 14 0v18c0 8-4 10-10 10H59v24zM41 74H29c-8 0-10-4-10-10V48c0-10 14-10 14 0v12h8z"/>',
+train:`<path d="M54 22h36v48H54z"/><path d="M62 30h20v16H62z" fill="#dca23c"/><path d="M16 42h40v28H16z"/><path d="M20 42l-4-20h18l-4 20zM42 32h8v10h-8z"/><path d="M4 82l14-16v16z"/><g fill="${W}" stroke="${K}" stroke-width="6"><circle cx="28" cy="78" r="9"/><circle cx="50" cy="78" r="9"/><circle cx="76" cy="75" r="12"/></g><circle cx="38" cy="12" r="6"/><circle cx="54" cy="8" r="5"/>`,
+clock:`<circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="34" fill="${W}"/><path d="M50 20l5 14-3 18h-4l-3-18z"/><path d="M50 32l7 9-5 11h-4l-5-11z" fill="#9b2a1a"/><circle cx="50" cy="52" r="5"/><path d="M50 18v5m32 27h-5M50 82v-5M18 50h5" stroke="${K}" stroke-width="4"/>`,
+swap:`<rect x="10" y="24" width="32" height="48" rx="4" fill="${W}" stroke="${K}" stroke-width="4"/><rect x="58" y="30" width="32" height="48" rx="4"/><circle cx="26" cy="44" r="7"/><path d="M15 64q11-20 22 0z"/><circle cx="74" cy="50" r="7" fill="${W}"/><path d="M63 70q11-20 22 0z" fill="${W}"/><path d="M34 14q18-10 34 4l5-6 3 18-18-3 5-5q-12-9-26-2zM66 94q-18 8-34-4l-5 6-3-18 18 3-5 5q12 8 26 2z"/>`,
+cuffs:`<g fill="none" stroke="${K}" stroke-width="9"><circle cx="25" cy="60" r="19"/><circle cx="75" cy="60" r="19"/></g><g fill="none" stroke="${K}" stroke-width="5"><ellipse cx="41" cy="33" rx="9" ry="6" transform="rotate(-30 41 33)"/><ellipse cx="59" cy="33" rx="9" ry="6" transform="rotate(30 59 33)"/></g>`,
+fan:crd(0,-32)+crd(0,-11,pip)+crd(0,11)+crd(0,32,pip),
+mine:`<path d="M4 92L20 26 50 8l32 16 14 68z"/><path d="M28 92V46h44v46z" fill="#000"/><path d="M22 92V40h56v52h-8V49H30v43z" fill="#dca23c"/><path d="M44 92l4-24m8 24l-4-24M42 84h16M45 75h10" stroke="${W}" stroke-width="3"/>`,
+eyes:`<path d="M4 90c0-30 14-34 22-32 4-24 30-28 38-8 20-6 32 12 32 40z"/><g fill="${W}"><path d="M30 68q9-10 18 0-9 8-18 0zM56 68q9-10 18 0-9 8-18 0z"/></g><circle cx="40" cy="68" r="3.4"/><circle cx="64" cy="68" r="3.4"/><g transform="translate(20 6) scale(.6)">${hat}</g>`,
+hearts2:`<g transform="translate(-4 4) scale(.66)">${hrt}</g><g transform="translate(38 26) scale(.66)" fill="#dca23c" stroke="${K}" stroke-width="6">${hrt}</g>`,
+tomb:`<path d="M22 86V42c0-38 56-38 56 0v44z"/><path d="M45 26h10v12h12v9H55v24H45V47H33v-9h12z" fill="${W}"/><path d="M6 92c10-12 26-6 30-4 12-8 24-4 30 0 10-6 24-4 28 4z"/>`,
+shot:`<path d="M20 18h60l-10 70H30z" fill="${W}" stroke="${K}" stroke-width="6"/><path d="M27 42h46l-6 41H33z" fill="#b8691c"/>`,
+lasso:`<g fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"><ellipse cx="54" cy="32" rx="36" ry="20"/><path d="M26 44c-6 8 2 14 6 8M28 50c0 22 40 10 34 28-4 12-30 4-42 14"/></g>`,
+star:`<path d="M50 6l12 26 29 3-21 20 6 29-26-14-26 14 6-29L9 35l29-3z" stroke="${K}" stroke-width="6" stroke-linejoin="round" fill="#dca23c"/><circle cx="50" cy="50" r="9"/>`,
+peyote:`<path d="M12 90c-6-48 82-48 76 0z"/><path d="M50 54v36M32 60q-6 14-4 30M68 60q6 14 4 30" stroke="${W}" stroke-width="3" fill="none"/><g fill="#c4644a" stroke="${K}" stroke-width="3"><ellipse cx="50" cy="30" rx="7" ry="15"/><ellipse cx="38" cy="36" rx="7" ry="14" transform="rotate(-45 38 36)"/><ellipse cx="62" cy="36" rx="7" ry="14" transform="rotate(45 62 36)"/></g><circle cx="50" cy="45" r="6" fill="#dca23c"/>`,
+barn:`<path d="M12 92V44l16-24 22-12 22 12 16 24v48z"/><path d="M34 92V56h32v36z" fill="${W}"/><path d="M34 56l32 36m0-36L34 92" stroke="${K}" stroke-width="4"/><path d="M42 26h16v14H42z" fill="${W}"/>`,
+bounce:`<path d="M6 82L46 34" stroke="${K}" stroke-width="6" stroke-dasharray="9 7"/><path d="M30 24h40v8H30z"/><path d="M52 36l16 18" stroke="${K}" stroke-width="6"/><g transform="rotate(48 76 68)"><path d="M58 58h20q20 10 0 20H58z" fill="#dca23c" stroke="${K}" stroke-width="5"/></g><path d="M46 22L38 6m12 14l2-16m6 18l10-14" stroke="${K}" stroke-width="5"/>`,
+cyl:`<circle cx="50" cy="50" r="42"/><g fill="${W}"><circle cx="50" cy="24" r="9"/><circle cx="73" cy="37" r="9"/><circle cx="73" cy="63" r="9"/><circle cx="50" cy="76" r="9"/><circle cx="27" cy="63" r="9"/><circle cx="50" cy="50" r="5"/></g><circle cx="27" cy="37" r="9" fill="#dca23c"/><circle cx="27" cy="37" r="4"/>`,
+aim:`<circle cx="50" cy="50" r="32" fill="none" stroke="${K}" stroke-width="8"/><path d="M50 4v34m0 24v34M4 50h34m24 0h34" stroke="${K}" stroke-width="6"/><circle cx="50" cy="50" r="5" fill="#9b2a1a"/>`,
+gavel:'<g transform="rotate(-38 50 40)"><path d="M28 18h40v30H28zM22 14h8v38h-8zM66 14h8v38h-8zM44 48h9v48h-9z"/></g><path d="M8 82h44v10H8z"/>',
+knife:`<g transform="rotate(35 50 50)"><path d="M43 4q14 4 14 14v40H43z" fill="${W}" stroke="${K}" stroke-width="5"/><path d="M32 58h36v8H32zM43 66h14v28H43z"/></g><path d="M80 66c10 14 6 22 0 22s-10-8 0-22z" fill="#9b2a1a" stroke="${K}" stroke-width="3"/>`,
+hush:`<path d="M10 16h80v52H52L32 90V68H10z" fill="${W}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><circle cx="32" cy="42" r="5"/><circle cx="50" cy="42" r="5"/><circle cx="68" cy="42" r="5"/>${no}`,
+skull:`<path d="M50 8c50 0 46 48 28 56v22H22V64C4 56 0 8 50 8z" fill="${W}" stroke="${K}" stroke-width="5"/><circle cx="34" cy="44" r="10"/><circle cx="66" cy="44" r="10"/><path d="M50 54l6 11H44zM40 72v14m10-14v14m10-14v14" stroke="${K}" stroke-width="4"/>`,
+arrow:`<g fill="#9b2a1a" stroke="${K}" stroke-width="4">${hrt}</g><path d="M6 76L88 26" stroke="${K}" stroke-width="6"/><path d="M96 20L74 24l10 16zM4 66l12 6-4 14-10-6z"/>`,
+horn:`<path d="M14 40h20l42-24v64L34 58H14z"/><path d="M24 58h14l6 28H30z"/><path d="M84 34q8 14 0 28" fill="none" stroke="${K}" stroke-width="6"/>`,
+mask,
+rose:`<path d="M50 52v40M50 78q-20 0-22-16 20 0 22 16zm0-8q18-2 20-16-18 0-20 16z" stroke="${K}" stroke-width="5"/><path d="M26 22q12 4 24-12 12 16 24 12 4 36-24 36T26 22z" fill="#9b2a1a" stroke="${K}" stroke-width="5"/><path d="M38 30q12 14 24 0M50 24v12" fill="none" stroke="${K}" stroke-width="4"/>`,
+three:crd(-24,0)+crd(0,0,pip)+crd(24,0),
+eye:`<path d="M4 50q46-52 92 0-46 52-92 0z" fill="${W}" stroke="${K}" stroke-width="7"/><circle cx="50" cy="50" r="17"/><circle cx="56" cy="44" r="5" fill="${W}"/>`,
+guns:`<g transform="translate(0 2) scale(.62)">${gun}</g><g transform="translate(100 38) scale(-.62 .62)">${gun}</g>`,
+tent:`<path d="M50 14L6 50v8h6v34h76V58h6v-8z"/><g fill="${W}"><path d="M50 14L28 50v42h10V50zM50 14l22 36v42H62V50z"/></g><path d="M42 92V66q8-10 16 0v26z" fill="#dca23c"/><path d="M50 16V2l16 6-16 5z" fill="#9b2a1a"/>`
+};
+// id, sada, česky, anglicky, efekt, poznámka, obrázek, trvání (1 = jednorázově, 2 = závěrečná)
+const C=[
+['ble','hn','Požehnání','Blessing','Všechny karty se počítají jako srdcové.','Barel tedy vždy zabere, z Vězení se vždy dostanete a Dynamit nevybuchne.','heart'],
+['cur','hn','Prokletí','Curse','Všechny karty se počítají jako pikové.','Barel ani „sejmutí“ z Vězení nepomůžou. Dynamit bouchne při 2 až 9.','spade'],
+['dal','hn','Daltonové','The Daltons','Kdo má před sebou modré karty, jednu z nich si vybere a odhodí.','','hats',1],
+['doc','hn','Doktor','The Doctor','Hráč s nejméně životy si 1 život vyléčí.','Při shodě se léčí všichni, kdo jich mají nejméně. Vyřazených se to netýká.','bag',1],
+['gho','hn','Město duchů','Ghost Town','Vyřazení hráči se na svůj tah vrací jako duchové. Líznou si 3 karty a nemohou zemřít.','Na konci svého tahu jsou zase ze hry.','ghost'],
+['gol','hn','Zlatá horečka','Gold Rush','Hraje se proti směru hodinových ručiček, začíná šerif.','Efekty karet běží dál po směru.','ccw'],
+['han','hn','Kocovina','Hangover','Všechny postavy ztrácejí své zvláštní schopnosti.','','bottle'],
+['ser','hn','Kazatel','The Sermon','Ve svém tahu nesmíte hrát karty BANG!','','book'],
+['rev','hn','Reverend','The Reverend','Nesmí se hrát karty Pivo.','','nobeer'],
+['sho','hn','Přestřelka','Shootout','Ve svém tahu můžete zahrát druhou kartu BANG!','','gun2'],
+['thi','hn','Žízeň','Thirst','Na začátku tahu si líznete jen 1 kartu místo 2.','','cactus'],
+['tra','hn','Příjezd vlaku','Train Arrival','Na začátku tahu si líznete o 1 kartu víc.','','train'],
+['nid','hn','Nová identita','New Identity','Na začátku tahu můžete vyměnit svou postavu za tu, kterou si počítáte životy. Začnete s ní se 2 životy.','Bonusová karta. Každý potřebuje druhou kartu postavy, jinak ji vyřaďte.','swap'],
+['cuf','hn','Pouta','Handcuffs','Po líznutí karet ohlaste barvu (srdce, káry, kříže, piky). V tomto tahu smíte hrát jen karty této barvy.','Bonusová karta. Mimo svůj tah můžete hrát cokoli.','cuffs'],
+['HN','hn','Pravé poledne','High Noon','Na začátku svého tahu každý ztrácí 1 život.','','clock',2],
+['min','ff','Opuštěný důl','Abandoned Mine','Na začátku tahu si lížete z odhazovacího balíčku. Když dojde, z dobíracího.','Karty nad limit na konci tahu odložte lícem dolů navrch dobíracího balíčku.','mine'],
+['amb','ff','Léčka','Ambush','Vzdálenost mezi všemi hráči je 1.','Mění ji jen karty, které leží ve hře.','eyes'],
+['bro','ff','Pokrevní bratři','Blood Brothers','Na začátku tahu můžete obětovat 1 život a dát ho jinému hráči.','Svůj poslední život dát nemůžete.','hearts2'],
+['dea','ff','Zdánlivě mrtvý','Dead Man','Kdo byl vyřazen jako první, se ve svém tahu vrací do hry se 2 životy a 2 kartami.','Pak normálně hraje tah včetně líznutí karet a ve hře zůstává.','tomb'],
+['liq','ff','Šnaps','Hard Liquor','Můžete si nelíznout karty a místo toho si vyléčit 1 život.','','shot'],
+['las','ff','Laso','Lasso','Karty vyložené před hráči nemají žádný účinek.','','lasso'],
+['law','ff','Zákon Západu','Law of the West','Druhou líznutou kartu ukažte ostatním. Pokud ji můžete zahrát, v tomto tahu musíte.','','star'],
+['pey','ff','Peyote','Peyote','Místo lízání hádejte, jestli je vrchní karta červená, nebo černá. Uhodnutou si nechte a hádejte dál, dokud se nespletete.','','peyote'],
+['ran','ff','Ranč','Ranch','Hned po líznutí můžete jednou odhodit libovolný počet karet z ruky a líznout si stejný počet nových.','','barn'],
+['ric','ff','Odražená kulka','Ricochet','Odhozením karty BANG! můžete komukoli sestřelit jednu vyloženou kartu. Zachrání ji jen Vedle!','Jde to opakovat a běžný BANG! vám zůstává.','bounce'],
+['rou','ff','Ruská ruleta','Russian Roulette','Od šerifa dokola každý odhazuje kartu Vedle! Kdo první nemůže, ztrácí 2 životy a ruleta končí.','','cyl',1],
+['sni','ff','Odstřelovač','Sniper','Ve svém tahu můžete na hráče odhodit 2 karty BANG! najednou. Odvrátí je jen dvěma kartami Vedle!','Cíl musí být na dostřel.','aim'],
+['jud','ff','Soudce','The Judge','Nikdo nesmí vykládat karty před sebe ani před ostatní.','','gavel'],
+['ven','ff','Vendeta','Vendetta','Na konci tahu „sejměte“. Při srdcích hrajete hned ještě jeden tah.','Po tom druhém už znovu nesnímáte.','knife'],
+['FF','ff','Pro hrst karet','A Fistful of Cards','Na začátku tahu na vás letí tolik výstřelů BANG!, kolik máte karet v ruce.','','fan',2],
+['gag','ww','Roubík','Gag','Nikdo nesmí mluvit, jen gesta a zvuky. Kdo promluví, ztrácí 1 život.','','hush'],
+['bon','ww','Hřbitov','Bone Orchard','Všichni vyřazení se na začátku svého tahu vrací do hry s 1 životem.','Vrací se natrvalo, i když už platí další karta.','skull'],
+['dar','ww','Darling Valentine','Darling Valentine','Na začátku tahu odhoďte celou ruku a lízněte si stejný počet karet.','Potom si ještě normálně líznete 2.','arrow'],
+['dor','ww','Dorothy Rage','Dorothy Rage','Ve svém tahu můžete jinému hráči přikázat, ať zahraje kartu, kterou jmenujete.','Cíl určujete vy, vzdálenost se měří od něj. Když kartu nemá, ukáže ruku.','horn'],
+['hel','ww','Helena Zontero','Helena Zontero','„Sejměte“. Při srdcích nebo kárách se zamíchají všechny role kromě šerifa a znovu se rozdají.','','mask',1],
+['lad','ww','Lady Rose of Texas','Lady Rose of Texas','Ve svém tahu si můžete vyměnit místo s hráčem po pravici. Ten pak vynechá příští tah.','Stěhujete se i se svými kartami.','rose'],
+['sus','ww','Miss Susanna','Miss Susanna','Ve svém tahu musíte zahrát aspoň 3 karty, jinak ztrácíte 1 život.','Neplatí pro toho, kdo tah vynechává kvůli Vězení.','three'],
+['sac','ww','Sacagaway','Sacagaway','Ve svém tahu hrajete s odkrytou rukou.','','eye'],
+['dwn','ww','Zúčtování','Showdown','Každou kartu můžete zahrát jako BANG! a každý BANG! jako Vedle!','','guns'],
+['WW','ww','Wild West Show','Wild West Show','Každý hraje sám za sebe. Vyhrává ten, kdo zůstane poslední naživu.','Role jinak platí dál: šerif nesmí do Vězení a za banditu jsou pořád 3 karty. Smrtí šerifa hra nekončí.','tent',2]
+];
+const T={hn:['Poledne','V pravé poledne'],ff:['Hrst karet','Pro hrst karet'],mix:['Obojí','Poledne a Hrst karet'],ww:['Wild West','Wild West Show']};
+const by=Object.fromEntries(C.map(c=>[c[0],c])),$=i=>document.getElementById(i),KEY='bang-udalosti';
+let S={tab:'hn',d:{},off:['nid','cuf'],pk:false,len:12},busy=false,arm=0,rot=false;
+const shuf=a=>{for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const build=t=>{
+  const src=t==='mix'?['hn','ff']:[t];
+  let p=shuf(C.filter(c=>src.includes(c[1])&&c[7]!==2&&!S.off.includes(c[0])).map(c=>c[0]));
+  if(t==='mix')p=p.slice(0,S.len);
+  p.push(t==='mix'?(Math.random()<.5?'HN':'FF'):t.toUpperCase());
+  S.d[t]={o:p,i:-1};
+};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// rytina: vodorovné šrafy na nebi, paprsky slunce, šrafované skály
+const L=(y0,y1,st,w,x0=0,x1=360)=>{let d='';for(let y=y0;y<y1;y+=st)d+=`M${x0} ${y}H${x1}`;return `<path d="${d}" stroke="${K}" stroke-width="${w}" fill="none"/>`};
+const rays=(cx,cy,r1,r2,n,w)=>{let d='';for(let i=0;i<n;i++){const a=i*2*Math.PI/n,q=i%2?r2:r2*.88;d+=`M${(cx+r1*Math.cos(a)).toFixed(1)} ${(cy+r1*Math.sin(a)).toFixed(1)}L${(cx+q*Math.cos(a)).toFixed(1)} ${(cy+q*Math.sin(a)).toFixed(1)}`}return `<path d="${d}" stroke="${K}" stroke-width="${w}"/>`};
+const mesa='M0 158h30l7-38h50l9 38h30l0 40H0zM234 198v-40h22l9-50h56l11 50h28v40z';
+const hatch=()=>{let d='';for(let x=-60;x<360;x+=6)d+=`M${x} 200l44-100`;return d};
+const pic=c=>`<svg viewBox="0 0 360 230" preserveAspectRatio="xMidYMid slice" class="${c[1]}" aria-hidden="true"><defs><clipPath id="m-${c[0]}"><path d="${mesa}"/></clipPath></defs><rect width="360" height="230" fill="var(--tint)"/>${L(5,150,5,.9)}<circle cx="180" cy="110" r="116" fill="var(--tint)"/>${rays(180,110,92,116,72,1.6)}<circle cx="180" cy="110" r="92" fill="${W}" stroke="${K}" stroke-width="2.5"/><path d="${mesa}" fill="var(--deep)" stroke="${K}" stroke-width="2.5"/><path d="${hatch()}" stroke="${K}" stroke-width="1.6" clip-path="url(#m-${c[0]})"/><path d="M0 190q90-22 190-7t170-5v52H0z" fill="var(--deep)" stroke="${K}" stroke-width="2.5"/><path d="M0 200q90-20 190-6t170-5M0 209q90-16 190-4t170-5M0 218q90-12 190-3t170-3M20 226q90-6 160-2t160 0" stroke="${K}" stroke-width="1.5" fill="none"/><g transform="translate(106 36) scale(1.48)" fill="${K}">${I[c[6]]}</g></svg>`;
+const back=t=>{const c=t==='mix'?'hn':t,st=(x,y)=>`<path transform="translate(${x} ${y}) scale(.34) translate(-50 -50)" d="M50 6l12 26 29 3-21 20 6 29-26-14-26 14 6-29L9 35l29-3z" fill="${W}"/>`;return `<svg viewBox="0 0 340 500" preserveAspectRatio="xMidYMid slice" class="${c}" role="img" aria-label="Rub balíčku, ťuknutím otočíte první kartu"><rect width="340" height="500" fill="var(--deep)"/><g fill="var(--tint)">${Array.from({length:20},(_,i)=>`<path d="M170 215L${170+520*Math.cos(i*Math.PI/10)} ${215+520*Math.sin(i*Math.PI/10)}L${170+520*Math.cos((i+.5)*Math.PI/10)} ${215+520*Math.sin((i+.5)*Math.PI/10)}z"/>`).join('')}</g>${L(4,500,5,.8)}<circle cx="170" cy="215" r="132" fill="var(--deep)" stroke="${K}" stroke-width="3"/>${rays(170,215,112,131,80,2)}<circle cx="170" cy="215" r="110" fill="${W}" stroke="${K}" stroke-width="4"/><g transform="translate(88 133) scale(1.64)" fill="${K}">${I[{hn:'clock',ff:'fan',mix:'star',ww:'tent'}[t]]}</g><path d="M4 372l28-14v64l-28 14 12-32zM336 372l-28-14v64l28 14-12-32z" fill="#6d1a10" stroke="${K}" stroke-width="3"/><path d="M24 352q146-22 292 0v72q-146-22-292 0z" fill="#8d1f12" stroke="${K}" stroke-width="3"/><g fill="#ffeec4" text-anchor="middle"><text x="170" y="382" font-family="Sancreek,Rockwell,serif" font-size="31">${T[t][1]}</text><text x="170" y="405" font-family="Vollkorn,Georgia,serif" font-size="16">Ťukněte a otočte první kartu</text></g>${st(170,48)}${st(118,58)}${st(222,58)}${st(170,462)}</svg>`};
+const draw=()=>{
+  const t=S.tab,d=S.d[t],c=by[d.o[d.i]],nx=by[d.o[d.i+1]],k=$('card'),left=d.o.length-1-d.i;
+  document.body.className=t;
+  $('tabs').innerHTML=Object.keys(T).map(x=>`<button data-t="${x}" aria-pressed="${x===t}">${T[x][0]}</button>`).join('');
+  k.className=(c?'':'back')+(rot?' rot':'');$('rot').setAttribute('aria-pressed',rot);
+  if(c){k.removeAttribute('role');k.removeAttribute('tabindex')}else{k.setAttribute('role','button');k.tabIndex=0}
+  k.innerHTML=c?pic(c)+`<div class="t"><h1>${c[2]}</h1><p class="en">${c[3]===c[2]?T[c[1]][1]:c[3]}</p><p class="fx">${c[4]}</p>${c[5]?`<p class="n">${c[5]}</p>`:''}<p class="d"><span>${['Platí do další karty','Vyhodnoťte hned, jednorázově','Platí do konce hry'][c[7]||0]}</span></p></div>`:back(t);
+  $('go').disabled=!nx;
+  $('go').textContent=!nx?'Poslední karta':c?'Otočit další kartu':'Otočit první kartu';
+  $('undo').disabled=!c;
+  $('ammo').innerHTML=d.o.map((_,n)=>`<i${n<=d.i?' class="o"':''}></i>`).join('');
+  $('cnt').textContent=c?`Karta ${d.i+1} z ${d.o.length}${left?`, v balíčku zbývá ${left}`:''}`:`V balíčku je ${d.o.length} karet`;
+  $('when').textContent=t==='ww'?'Novou kartu otočte pokaždé, když někdo zahraje Dostavník nebo Wells Fargo.':'Novou kartu otáčí šerif na začátku svého tahu, poprvé až ve druhém kole.';
+  $('pk').checked=S.pk;
+  $('peek').innerHTML=S.pk&&nx?`<b>Příště: ${nx[2]}.</b> ${nx[4]}`:'';
+  $('lenrow').hidden=t!=='mix';$('lenrow').style.display=t==='mix'?'':'none';
+  $('len').value=S.len;
+  if(!arm)$('mix').textContent='Zamíchat';
+  save();
+};
+const list=()=>{$('list').innerHTML=C.map(c=>{const x=S.off.includes(c[0]);return `<label for="c-${c[0]}" class="${x?'x':''}"><input type="checkbox" id="c-${c[0]}" ${x?'':'checked'} ${c[7]===2?'disabled':''}><span><b>${c[2]}</b>${T[c[1]][1]}${c[7]===2?', vždy poslední':''}<br>${c[4]}</span></label>`}).join('')};
+const flip=(fn)=>{
+  if(busy)return;
+  const k=$('card');
+  if(!k.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){fn();draw();return}
+  busy=true;
+  const done=()=>{if(!busy)return;fn();draw();busy=false;k.animate([{transform:'perspective(900px) rotateY(-90deg)'},{transform:'none'}],{duration:220,easing:'ease-out'})};
+  k.animate([{transform:'none'},{transform:'perspective(900px) rotateY(90deg)'}],{duration:170,easing:'ease-in'});
+  setTimeout(done,165);
+};
+const next=()=>{const d=S.d[S.tab];if(d.i<d.o.length-1)flip(()=>{d.i++});};
+const disarm=()=>{clearTimeout(arm);arm=0};
+const start=h=>{
+  let o=h&&h.d?h:null;
+  if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(o&&T[o.tab]&&o.d)S={...S,...o};
+  for(const t in T){const d=S.d[t];if(!d||!Array.isArray(d.o)||!d.o.length||d.o.some(x=>!by[x])||!(d.i<d.o.length))build(t)}
+  $('go').onclick=next;
+  $('card').onclick=()=>{if(S.d[S.tab].i<0)next()};
+  $('card').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&S.d[S.tab].i<0){e.preventDefault();next()}};
+  $('undo').onclick=()=>flip(()=>{const d=S.d[S.tab];if(d.i>-1)d.i--});
+  $('rot').onclick=()=>{rot=!rot;draw()};
+  $('mix').onclick=()=>{
+    if(S.d[S.tab].i>=0&&!arm){$('mix').textContent='Opravdu?';arm=setTimeout(()=>{arm=0;$('mix').textContent='Zamíchat'},3500);return}
+    disarm();flip(()=>build(S.tab));
+  };
+  $('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){disarm();S.tab=b.dataset.t;draw()}};
+  $('pk').onchange=e=>{S.pk=e.target.checked;draw()};
+  $('len').onchange=e=>{S.len=+e.target.value;if(S.d.mix.i<0)build('mix');draw()};
+  $('list').onchange=e=>{
+    const id=e.target.id.slice(2);
+    S.off=e.target.checked?S.off.filter(x=>x!==id):[...S.off,id];
+    e.target.closest('label').className=e.target.checked?'':'x';
+    for(const t in T)if(S.d[t].i<0)build(t);
+    draw();
+  };
+  list();draw();
+};
+start();
+// displej nezhasne, dokud je stránka vidět
+let lock=null;
+const awake=async()=>{if(document.visibilityState!=='visible'||(lock&&!lock.released))return;try{lock=await navigator.wakeLock.request('screen')}catch(e){}};
+document.addEventListener('visibilitychange',awake);document.addEventListener('click',awake);awake();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
